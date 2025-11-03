@@ -1,0 +1,31 @@
+import { createContext, useEffect, useState } from "react";
+
+export const BookContext = createContext();
+
+const BookProvider = ({ children }) => {
+  const [books, setBooks] = useState([]);
+  const [error, setError] = useState("");
+
+  const fetchData = async () => {
+    try {
+      const contentFetch = await fetch("http://localhost:5001/books");
+      const data = await contentFetch.json();
+      setBooks(data);
+      console.log(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  return (
+    <BookContext.Provider value={{ books, error }}>
+      {children}
+    </BookContext.Provider>
+  );
+};
+
+export default BookProvider;

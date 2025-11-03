@@ -1,0 +1,17 @@
+import { Route, Routes } from "react-router-dom";
+import Detail from "../components/Detail";
+import Contact from "../components/Contact";
+import HomePage from "../components/HomePage";
+
+const BookRouter = () => {
+  return (
+    <Routes>
+      <Route index path="/" element={<HomePage />} />
+      <Route path="/books" element={<Book />} />
+      <Route path="/book/:id" element={<Detail />} />
+      <Route path="/contact" element={<Contact />} />
+    </Routes>
+  );
+};
+
+export default BookRouter;
